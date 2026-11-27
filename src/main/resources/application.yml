@@ -1,0 +1,35 @@
+server:
+  port: 8102
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+      enabled: true
+
+spring:
+  application:
+    name: mcp-server-weixin-learn
+  main:
+    banner-mode: off
+    # stdio 模式打开，sse 模式，注释掉。
+    # web-application-type: none
+  ai:
+    mcp:
+      server:
+        name: ${spring.application.name}
+        version: 1.0.0
+
+weixin:
+  api:
+    original_id: ${WEIXIN_ORIGINAL_ID:}
+    app-id: ${WEIXIN_APP_ID:}
+    app-secret: ${WEIXIN_APP_SECRET:}
+    template_id: ${WEIXIN_TEMPLATE_ID:}
+    touser: ${WEIXIN_TOUSER:}
+
+logging:
+# stdio 模式打开，sse 模式，注释掉。
+#  pattern:
+#    console:
+  file:
+    name: data/log/${spring.application.name}.log
